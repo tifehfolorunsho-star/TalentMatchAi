@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Results | TalentMatch AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">T</span>
+            TalentMatch<span class="logo-ai">AI</span>
+        </a>
+
+        <a href="/" class="nav-button">New Analysis</a>
+    </nav>
+
+    <main class="results-container">
+
+        <div class="results-heading">
+            <span class="eyebrow">YOUR ANALYSIS REPORT</span>
+            <h1>CV Analysis Results</h1>
+            <p>Here is how your CV compares with the job description.</p>
+        </div>
+
+        <!-- Similarity score -->
+        <section class="result-card-main">
+
+            <div>
+                <span class="result-label">SEMANTIC SIMILARITY</span>
+
+                <div class="result-score">
+                    {{ (results.similarity * 100)|round(2) }}%
+                </div>
+
+                <p>
+                    This score measures semantic similarity between
+                    your CV and the job description. It is not a
+                    probability of getting hired.
+                </p>
+            </div>
+
+            <div class="result-score-icon">
+                AI
+            </div>
+
+        </section>
+
+        <!-- Skills overview -->
+        <section class="result-grid">
+
+            <div class="result-card">
+
+                <span class="result-label">SKILLS IN YOUR CV</span>
+
+                <h2>{{ results.skills.cv_skills|length }}</h2>
+
+                <p>Recognized skills identified</p>
+
+            </div>
+
+            <div class="result-card">
+
+                <span class="result-label">MATCHED SKILLS</span>
+
+                <h2 class="success-text">
+                    {{ results.skills.matched_skills|length }}
+                </h2>
+
+                <p>Skills found in both documents</p>
+
+            </div>
+
+            <div class="result-card">
+
+                <span class="result-label">MISSING SKILLS</span>
+
+                <h2 class="warning-text">
+                    {{ results.skills.missing_skills|length }}
+                </h2>
+
+                <p>Job requirements not identified in your CV</p>
+
+            </div>
+
+        </section>
+
+        <!-- Matched skills -->
+        <section class="result-card">
+
+            <h2>Matching Skills</h2>
+
+            <p class="result-description">
+                These recognized skills appear in both your CV
+                and the job description.
+            </p>
+
+            <div class="skill-list">
+
+                {% for skill in results.skills.matched_skills %}
+                    <span class="result-skill matched">{{ skill }}</span>
+                {% else %}
+                    <p>No matching skills were identified.</p>
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- Missing skills -->
+        <section class="result-card">
+
+            <h2>Skills Not Identified</h2>
+
+            <p class="result-description">
+                These requirements were found in the job description
+                but not recognized in your CV.
+            </p>
+
+            <div class="skill-list">
+
+                {% for skill in results.skills.missing_skills %}
+                    <span class="result-skill missing">{{ skill }}</span>
+                {% else %}
+                    <p>All recognized job requirements were identified.</p>
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- All CV skills -->
+        <section class="result-card">
+
+            <h2>Skills Found in Your CV</h2>
+
+            <div class="skill-list">
+
+                {% for skill in results.skills.cv_skills %}
+                    <span class="result-skill">{{ skill }}</span>
+                {% else %}
+                    <p>No recognized skills were found.</p>
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- Recommendations -->
+        <section class="recommendation-card">
+
+            <span class="eyebrow">IMPROVEMENT INSIGHTS</span>
+
+            <h2>CV Improvement Recommendations</h2>
+
+            <p class="result-description">
+                Suggestions based on the skills comparison.
+            </p>
+
+            <ul>
+                {% for recommendation in results.recommendations %}
+                    <li>{{ recommendation }}</li>
+                {% endfor %}
+            </ul>
+
+        </section>
+
+        <div class="results-actions">
+            <a href="/" class="analyze-button results-button">
+                Analyse Another CV →
+            </a>
+        </div>
+
+        <p class="results-disclaimer">
+            This tool provides automated document analysis.
+            It does not guarantee employment or assess a candidate's
+            overall suitability.
+        </p>
+
+    </main>
+
+    <footer class="footer">
+        <a href="/" class="logo">
+            TalentMatch<span class="logo-ai">AI</span>
+        </a>
+
+        <p>Helping you understand your next career opportunity.</p>
+    </footer>
+
+</body>
+</html>

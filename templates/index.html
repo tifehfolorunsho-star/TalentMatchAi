@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentMatch AI | Intelligent Career Matching</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <a href="/" class="brand">
+            <span class="brand-icon">T</span>
+            TalentMatch<span>AI</span>
+        </a>
+
+        <div class="nav-menu">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it works</a>
+        </div>
+
+        <a href="#analyzer" class="nav-cta">Get Started <span>→</span></a>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="home">
+        <div class="hero-inner">
+
+            <div class="hero-copy">
+                <div class="hero-badge">
+                    <span class="pulse"></span>
+                    INTELLIGENT CAREER MATCHING
+                </div>
+
+                <h1>
+                    Find your next opportunity.
+                    <span>Start with your CV.</span>
+                </h1>
+
+                <p>
+                    Stop guessing whether your CV fits a job.
+                    Use AI-powered semantic analysis to discover
+                    relevant skills, identify gaps and improve
+                    your applications.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#analyzer" class="button-primary">
+                        Analyse my CV <span>→</span>
+                    </a>
+                    <a href="#how-it-works" class="button-secondary">
+                        How it works
+                    </a>
+                </div>
+
+                <div class="hero-benefits">
+                    <span>✓ Free to use</span>
+                    <span>✓ No API key required</span>
+                    <span>✓ PDF support</span>
+                </div>
+            </div>
+
+            <!-- PRODUCT PREVIEW -->
+            <div class="hero-visual">
+                <div class="floating-label">AI ANALYSIS PREVIEW</div>
+
+                <div class="mock-dashboard">
+                    <div class="mock-top">
+                        <div>
+                            <small>CAREER INSIGHTS</small>
+                            <h3>Match overview</h3>
+                        </div>
+                        <span class="mock-pill">Example</span>
+                    </div>
+
+                    <div class="mock-match">
+                        <div class="mock-circle">
+                            <div>
+                                <strong>86%</strong>
+                                <small>Example</small>
+                            </div>
+                        </div>
+                        <div>
+                            <h3>Strong alignment</h3>
+                            <p>Illustrative match score</p>
+                        </div>
+                    </div>
+
+                    <div class="mock-line"></div>
+
+                    <small class="mock-section-label">SKILL BREAKDOWN</small>
+
+                    <div class="mock-skill">
+                        <span>Python</span>
+                        <span class="tag-green">Matched</span>
+                    </div>
+                    <div class="mock-skill">
+                        <span>Flask</span>
+                        <span class="tag-green">Matched</span>
+                    </div>
+                    <div class="mock-skill">
+                        <span>SQL</span>
+                        <span class="tag-orange">Not identified</span>
+                    </div>
+
+                    <div class="mock-footer">
+                        Your career insights, in one place.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- TRUST STRIP -->
+    <section class="trust-strip">
+        <div>
+            <strong>01</strong>
+            <span>Upload your CV</span>
+        </div>
+        <div>
+            <strong>02</strong>
+            <span>Compare job requirements</span>
+        </div>
+        <div>
+            <strong>03</strong>
+            <span>Discover your skill gaps</span>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features section" id="features">
+        <div class="section-heading">
+            <span class="eyebrow">WHY TALENTMATCH AI?</span>
+            <h2>Everything you need to understand your CV.</h2>
+            <p>Useful insights to help you prepare a more relevant job application.</p>
+        </div>
+
+        <div class="feature-grid">
+
+            <article class="feature-card">
+                <div class="feature-icon purple-icon">✦</div>
+                <h3>Semantic Matching</h3>
+                <p>Compare the meaning of your CV and a job description using sentence embeddings.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon green-icon">✓</div>
+                <h3>Skills Comparison</h3>
+                <p>Identify recognized skills that appear in both documents and requirements not found in your CV.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon orange-icon">↗</div>
+                <h3>Improvement Insights</h3>
+                <p>Receive practical, rule-based suggestions to improve how you present your experience.</p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ANALYZER -->
+    <section class="analyzer-section" id="analyzer">
+        <div class="analyzer-layout">
+
+            <div class="analyzer-intro">
+                <span class="eyebrow">START YOUR ANALYSIS</span>
+                <h2>Your next career move starts here.</h2>
+                <p>
+                    Add your CV and the job description.
+                    TalentMatch AI will compare the documents
+                    and provide insights into their alignment.
+                </p>
+
+                <div class="analyzer-point">
+                    <span>01</span>
+                    <div>
+                        <strong>Upload your CV</strong>
+                        <p>Choose your latest PDF document.</p>
+                    </div>
+                </div>
+
+                <div class="analyzer-point">
+                    <span>02</span>
+                    <div>
+                        <strong>Provide the job description</strong>
+                        <p>Paste the requirements of your target role.</p>
+                    </div>
+                </div>
+
+                <div class="analyzer-point">
+                    <span>03</span>
+                    <div>
+                        <strong>Get your report</strong>
+                        <p>Review your similarity score and skill comparison.</p>
+                    </div>
+                </div>
+            </div>
+
+            <form action="/analyze" method="POST"
+                  enctype="multipart/form-data" class="analyzer-form">
+
+                <div class="form-heading">
+                    <h3>Analyse your CV</h3>
+                    <p>Complete the two steps below to begin.</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload CV <span>PDF only</span></label>
+
+                    <label for="cv" class="upload-box">
+                        <span class="upload-symbol">↑</span>
+                        <strong id="upload-title">Choose your CV</strong>
+                        <small id="upload-description">Click here to browse PDF files · Maximum 5 MB</small>
+
+                        <input type="file" id="cv" name="cv"
+                               accept=".pdf,application/pdf" required>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="job_description">Job description</label>
+
+                    <textarea
+                        id="job_description"
+                        name="job_description"
+                        rows="8"
+                        placeholder="Paste the job description here. Include responsibilities, qualifications and required skills..."
+                        required
+                    ></textarea>
+
+                    <div class="field-footer">
+                        <span>Include the full job requirements.</span>
+                        <span id="character-count">0 characters</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-button">
+                    Analyse my CV <span>→</span>
+                </button>
+
+                <p class="form-note">
+                    Your document is processed for this analysis.
+                    The application does not intentionally save uploaded CVs.
+                </p>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section section" id="how-it-works">
+        <div class="section-heading">
+            <span class="eyebrow">A SIMPLE PROCESS</span>
+            <h2>Three steps. Clearer career insights.</h2>
+            <p>Understand how your experience relates to your next opportunity.</p>
+        </div>
+
+        <div class="process-grid">
+            <article class="process-card">
+                <span>01</span>
+                <h3>Upload</h3>
+                <p>Submit your CV as a PDF document.</p>
+            </article>
+
+            <article class="process-card">
+                <span>02</span>
+                <h3>Analyse</h3>
+                <p>Our NLP model compares the CV and job description.</p>
+            </article>
+
+            <article class="process-card">
+                <span>03</span>
+                <h3>Improve</h3>
+                <p>Explore the skills comparison and improvement suggestions.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bottom-cta">
+        <h2>Make your next application more informed.</h2>
+        <p>Understand your CV before submitting your next application.</p>
+        <a href="#analyzer" class="button-primary">Start analysing <span>→</span></a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-main">
+            <div>
+                <a href="/" class="brand footer-brand">
+                    <span class="brand-icon">T</span>
+                    TalentMatch<span>AI</span>
+                </a>
+                <p>Intelligent CV and job description matching.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#analyzer">CV Analyzer</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 TalentMatch AI. Built with Python and NLP.</span>
+            <span>AI-assisted career insights.</span>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
